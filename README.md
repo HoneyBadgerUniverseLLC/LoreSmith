@@ -204,3 +204,5 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 *Made with Rust • MIT Licensed • Cross-Platform*
+
+Part of the [Honey Badger Universe workshop](https://github.com/James-HoneyBadger/James-HoneyBadger#philosophy--open-source-commitment). Built for curiosity; shared for anyone interested.
