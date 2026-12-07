@@ -9,7 +9,7 @@ repository.workspace = true
 description = "Loresmith Studio — graphical adventure editor"
 
 [dependencies]
-eframe = { version = "0.37", default-features = false, features = [
+eframe = { version = "0.38", default-features = false, features = [
     "glow",
     "wayland",
     "x11",
