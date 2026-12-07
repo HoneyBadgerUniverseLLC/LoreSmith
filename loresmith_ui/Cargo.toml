@@ -9,4 +9,4 @@ repository.workspace = true
 description = "Loresmith shared egui theme and widgets"
 
 [dependencies]
-egui = "0.37"
+egui = "0.38"
