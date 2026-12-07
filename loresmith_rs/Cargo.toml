@@ -11,5 +11,5 @@ description = "Loresmith engine — text adventure runtime and canonical documen
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
-rand = "0.9"
+rand = "0.10"
 chrono = { version = "0.4", features = ["serde"] }
