@@ -2,7 +2,7 @@
 //!
 //! `commands::COMMANDS` claims to be the single source of truth for the command
 //! list, so every alias it documents must actually be routed by the engine, and
-//! the README tables must match the Markdown rendering of the same table.
+//! the published command reference must match the Markdown rendering of the same table.
 
 use loresmith_rs::Engine;
 use loresmith_rs::commands::{COMMANDS, markdown_table};
@@ -81,17 +81,20 @@ fn embedded_table(path: &Path) -> String {
 }
 
 #[test]
-fn readme_command_tables_match_the_commands_module() {
+fn command_reference_matches_the_commands_module() {
     let expected = markdown_table();
-    for name in ["README.md", "release/README.md"] {
-        let path = repo_root().join(name);
-        assert_eq!(
-            embedded_table(&path),
-            expected,
-            "{name} has drifted from commands::COMMANDS; regenerate it with \
-             `cargo test -p loresmith_rs print_markdown_table -- --ignored --nocapture`"
-        );
-    }
+    let name = "release/README.md";
+    assert_eq!(
+        embedded_table(&repo_root().join(name)),
+        expected,
+        "{name} has drifted from commands::COMMANDS; regenerate it with \
+         `cargo test -p loresmith_rs print_markdown_table -- --ignored --nocapture`"
+    );
+    let front_page = std::fs::read_to_string(repo_root().join("README.md")).unwrap();
+    assert!(
+        front_page.contains("(release/README.md)"),
+        "front page must link the command reference"
+    );
 }
 
 /// Every verb the systems dispatch lives in a `VERB_GROUPS` constant, so the

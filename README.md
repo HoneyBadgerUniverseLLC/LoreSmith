@@ -9,3 +9,5 @@ Create and play text adventures using a shared interactive fiction engine. Write
 ```
 
 [Installation](docs/Installation_Guide.md) | [Tutorial](docs/Tutorial.md) | [Examples](examples/) | [User manual](docs/User_Manual.md) | [MIT license](LICENSE)
+
+[Command reference](release/README.md)
