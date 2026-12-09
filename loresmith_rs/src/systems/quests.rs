@@ -5,6 +5,20 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::collections::HashSet;
 
+// Keep the existing UTC timestamp format for saved quest history.
+fn quest_timestamp(now: time::OffsetDateTime) -> String {
+    let utc = now.to_offset(time::UtcOffset::UTC);
+    format!(
+        "{:04}-{:02}-{:02} {:02}:{:02}:{:02}",
+        utc.year(),
+        utc.month() as u8,
+        utc.day(),
+        utc.hour(),
+        utc.minute(),
+        utc.second()
+    )
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum QuestStatus {
     Available,
@@ -233,7 +247,7 @@ impl Quest {
 
     pub fn mark_complete(&mut self) {
         self.status = QuestStatus::Completed;
-        self.completion_time = Some(chrono::Utc::now().format("%Y-%m-%d %H:%M:%S").to_string());
+        self.completion_time = Some(quest_timestamp(time::OffsetDateTime::now_utc()));
     }
 }
 
@@ -271,7 +285,7 @@ impl QuestTracker {
         }
 
         quest.status = QuestStatus::Active;
-        quest.acceptance_time = Some(chrono::Utc::now().format("%Y-%m-%d %H:%M:%S").to_string());
+        quest.acceptance_time = Some(quest_timestamp(time::OffsetDateTime::now_utc()));
         let quest_id = quest.quest_id.clone();
         self.active_quests.insert(quest_id.clone(), quest);
         self.record_history(quest_id, QuestStatus::Active);
@@ -300,7 +314,7 @@ impl QuestTracker {
     }
 
     fn record_history(&mut self, quest_id: String, status: QuestStatus) {
-        let timestamp = chrono::Utc::now().format("%Y-%m-%d %H:%M:%S").to_string();
+        let timestamp = quest_timestamp(time::OffsetDateTime::now_utc());
         self.quest_history.push((quest_id, status, timestamp));
     }
 } // end impl QuestTracker (methods)
@@ -954,6 +968,17 @@ fn quest_from_def(def: &QuestDef) -> Quest {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn quest_timestamp_preserves_utc_save_format() {
+        let epoch = time::OffsetDateTime::UNIX_EPOCH;
+        assert_eq!(super::quest_timestamp(epoch), "1970-01-01 00:00:00");
+        let offset = time::UtcOffset::from_hms(-6, 0, 0).unwrap();
+        assert_eq!(
+            super::quest_timestamp(epoch.to_offset(offset)),
+            "1970-01-01 00:00:00"
+        );
+    }
+
     use super::*;
 
     #[test]
