@@ -52,7 +52,7 @@ jobs:
         if: matrix.archive == 'tar.gz'
         shell: bash
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="$(awk -F'"' '/^version = / {print $2; exit}' Cargo.toml)"
           mkdir -p dist
           cp target/release/loresmith_player dist/
           cp target/release/loresmith_console dist/
@@ -67,7 +67,7 @@ jobs:
         if: matrix.archive == 'zip'
         shell: pwsh
         run: |
-          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Copy-Item target/release/loresmith_player.exe dist/
           Copy-Item target/release/loresmith_console.exe dist/
