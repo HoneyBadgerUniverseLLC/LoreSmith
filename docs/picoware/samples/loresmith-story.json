@@ -1,0 +1,17 @@
+{
+  "title": "The Signal",
+  "start": "hut",
+  "goal": ["hill", "battery"],
+  "rooms": {
+    "hut": {
+      "text": "A battery lies here. A path leads north.",
+      "exits": {"north": ["hill", "battery"]},
+      "items": ["battery"]
+    },
+    "hill": {
+      "text": "An old radio waits for power.",
+      "exits": {"south": ["hut", ""]},
+      "items": []
+    }
+  }
+}
