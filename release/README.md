@@ -86,19 +86,19 @@ The Console also accepts `quit`/`q`/`exit` to close the game.
 
 Adventures are JSON files with rooms, items, monsters, and quests using integer IDs. See the included demo files or the full documentation at:
 
-<https://github.com/James-HoneyBadger/Loresmith>
+<https://github.com/HoneyBadgerUniverseLLC/LoreSmith>
 
 ## Documentation
 
-- [User Manual](https://github.com/James-HoneyBadger/Loresmith/blob/main/docs/User_Manual.md)
-- [Game Designer Manual](https://github.com/James-HoneyBadger/Loresmith/blob/main/docs/Game_Designer_Manual.md)
-- [Technical Reference](https://github.com/James-HoneyBadger/Loresmith/blob/main/docs/Technical_Reference.md)
-- [API Reference](https://github.com/James-HoneyBadger/Loresmith/blob/main/docs/API_Reference.md)
+- [User Manual](https://github.com/HoneyBadgerUniverseLLC/LoreSmith/blob/main/docs/User_Manual.md)
+- [Game Designer Manual](https://github.com/HoneyBadgerUniverseLLC/LoreSmith/blob/main/docs/Game_Designer_Manual.md)
+- [Technical Reference](https://github.com/HoneyBadgerUniverseLLC/LoreSmith/blob/main/docs/Technical_Reference.md)
+- [API Reference](https://github.com/HoneyBadgerUniverseLLC/LoreSmith/blob/main/docs/API_Reference.md)
 
 ## Building from Source
 
 ```bash
-git clone https://github.com/James-HoneyBadger/Loresmith.git
+git clone https://github.com/HoneyBadgerUniverseLLC/LoreSmith.git
 cd Loresmith
 cargo build --release
 ```
