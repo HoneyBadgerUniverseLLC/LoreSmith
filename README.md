@@ -2,6 +2,8 @@
 
 # LoreSmith
 
+[Project Wiki](https://github.com/HoneyBadgerUniverseLLC/LoreSmith/wiki)
+
 Create and play text adventures using a shared interactive fiction engine. Write stories in Studio or Workbench, and play them in Player or Console.
 
 ```sh
