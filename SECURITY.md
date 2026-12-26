@@ -17,7 +17,7 @@ Instead, use one of the following options:
 
 1. Open a private report through GitHub Security Advisories:
    https://github.com/HoneyBadgerUniverseLLC/LoreSmith/security/advisories/new
-2. Contact the maintainer directly at: james@amiga-fan.net
+2. Contact the maintainer directly at: james@honeybadgeruniverse.com
 
 Please include:
 
